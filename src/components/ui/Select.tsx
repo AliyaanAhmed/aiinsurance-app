@@ -72,7 +72,7 @@ export function Select({
           position="popper"
           sideOffset={8}
           className={cn(
-            'z-50 min-w-[var(--radix-select-trigger-width)] overflow-hidden rounded-2xl border border-slate-200 bg-white p-1.5 shadow-[0_18px_50px_rgba(15,23,42,0.14)] dark:border-white/10 dark:bg-[#0f172a]',
+            'z-50 min-w-[var(--radix-select-trigger-width)] overflow-hidden rounded-xl border border-border-soft bg-surface p-1 shadow-[0_12px_32px_rgba(15,40,80,0.16)] ring-1 ring-primary/5 dark:shadow-[0_12px_32px_rgba(0,0,0,0.35)]',
             contentClassName,
           )}
         >
@@ -82,10 +82,10 @@ export function Select({
                 key={option.value}
                 value={option.value}
                 disabled={option.disabled}
-                className="relative flex cursor-pointer select-none items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-foreground outline-none transition focus:bg-primary/8 focus:text-primary data-[disabled]:pointer-events-none data-[disabled]:opacity-40 dark:text-[#F1F5F9] dark:focus:bg-white/8"
+                className="relative flex cursor-pointer select-none items-center gap-2 rounded-lg px-2.5 py-2 text-[13px] text-foreground outline-none transition-colors data-[highlighted]:bg-primary/10 data-[highlighted]:text-primary data-[state=checked]:bg-primary/5 data-[state=checked]:font-semibold data-[disabled]:pointer-events-none data-[disabled]:opacity-40"
               >
                 {showSelectionIndicator ? <SelectPrimitive.ItemIndicator>
-                  <Check className="h-4 w-4 text-primary" />
+                  <Check className="h-3.5 w-3.5 text-primary" />
                 </SelectPrimitive.ItemIndicator> : null}
                 <SelectPrimitive.ItemText>{option.label}</SelectPrimitive.ItemText>
               </SelectPrimitive.Item>

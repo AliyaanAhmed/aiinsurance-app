@@ -49,9 +49,9 @@ export function mapInquirySummary(record: Aur_quoteses): InquirySummary {
     name: record.aur_name,
     inquiryNumber: record.aur_quote_number ?? `INQ-${record.aur_quotesid.slice(0, 8).toUpperCase()}`,
     inquiryType: record.aur_inquiry_typename ?? inquiryTypeLabel(record.aur_inquiry_type) ?? '',
-    inquiryTypeValue: record.aur_inquiry_type ? Number(record.aur_inquiry_type) : undefined,
+    inquiryTypeValue: record.aur_inquiry_type != null ? Number(record.aur_inquiry_type) : undefined,
     status: inquiryLifecycleStatusLabel(record.statuscodename, record.statuscode) ?? record.statuscodename ?? 'Draft',
-    inquiryStatusValue: record.statuscode ? Number(record.statuscode) : undefined,
+    inquiryStatusValue: record.statuscode != null ? Number(record.statuscode) : undefined,
     accountId: record._aur_account_value,
     accountName,
     contactName: record.aur_contactname ?? 'No contact linked',
@@ -245,13 +245,20 @@ export function mapRelatedParty(
       id: record.contactid,
       name: record.fullname ?? `${record.firstname ?? ''} ${record.lastname}`.trim(),
       email: record.emailaddress1 ?? '',
-      phone: record.mobilephone ?? record.telephone1 ?? '',
+      phone: record.mobilephone ?? record.telephone1 ?? record.address1_telephone1 ?? '',
       subtitle: record.jobtitle ?? '',
     }
   }
   const account = record as Accounts
   return {
     id: account.accountid,
+    accountType: account.aur_account_type,
+    customerProfile: account.aur_account_type === 751820001 ? {
+      company: account.name, industry: account.industrycodename, website: account.websiteurl,
+      totalEmployees: account.numberofemployees, line: account.address1_line1,
+      area: account.address1_line2, emirate: account.address1_stateorprovince ?? account.address1_city,
+      poBox: account.address1_postofficebox,
+    } : undefined,
     name: account.name,
     email: account.emailaddress1 ?? '',
     phone: account.telephone1 ?? '',
