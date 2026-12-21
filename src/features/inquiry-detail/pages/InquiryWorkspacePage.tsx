@@ -36,7 +36,6 @@ import { formatAmount, formatCurrency, formatDate, formatPercent } from '../../.
 import { AmountInput } from '../../../components/ui/AmountInput'
 import { parseMotorCustomerData, motorAnswer } from '../../../lib/motorInquiry'
 import { InquiryWorkspaceSkeleton, InlineSectionLoading } from '../components/WorkspaceLoading'
-import { RiCapacityChecksPanel } from '../components/RiCapacityChecksPanel'
 import { AiReevaluationConfirmDialog } from '../components/AiReevaluationConfirmDialog'
 import { PlanPricingOrderPopover } from '../components/PlanPricingOrderPopover'
 import { MotorInformationSection } from '../components/MotorInformationSection'
@@ -1308,7 +1307,6 @@ export function InquiryWorkspacePage() {
           <TabsTrigger value="email" icon={Mail}>Email</TabsTrigger>
           <TabsTrigger value="actions" icon={ShieldAlert}>Actions</TabsTrigger>
           <TabsTrigger value="quotes" icon={FileText}>Quotes</TabsTrigger>
-          <TabsTrigger value="ri-capacity" icon={Calculator}>RI Capacity Checks</TabsTrigger>
           <TabsTrigger value="documents" icon={FolderOpen}>Documents</TabsTrigger>
           <TabsTrigger value="history" icon={History}>History</TabsTrigger>
         </TabsList>
@@ -1854,16 +1852,7 @@ export function InquiryWorkspacePage() {
               </div>
             )}
           </Card>
-        </TabsContent>
-        <TabsContent value="ri-capacity" className="mt-4">
-          <RiCapacityChecksPanel
-            checks={inquiry.riCapacityChecks ?? []}
-            loading={isHydratingSupplementary || riCapacityBusy}
-            onRecalculate={() => void handleRiCapacityCheck()}
-            recalculating={riCapacityBusy}
-          />
-        </TabsContent>
-        <TabsContent value="documents" className="mt-4">
+        </TabsContent>        <TabsContent value="documents" className="mt-4">
           <div className="grid gap-6 xl:grid-cols-[1fr_1fr]">
             <Card className="space-y-4">
               <div className="flex items-center gap-3">
